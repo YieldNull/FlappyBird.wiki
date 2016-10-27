@@ -64,6 +64,8 @@ box2d中的坐标系与libgdx中的不同，在box2d中，**坐标系原点在�
 
 在旋转小鸟时，要考虑到旋转中心。libgdx通过使用[setOrigin](https://libgdx.badlogicgames.com/nightlies/docs/api/com/badlogic/gdx/scenes/scene2d/Actor.html#setOrigin-float-float-)来设置旋转与缩放中心，但是不影响绘制。绘制时，还是以左下角代表图像的位置。而box2d以`（0,0）`为坐标原点与旋转中心，设置body的位置时，原点位置即代表body的位置，然后再根据顶点位置来勾勒出body的形状。**顶点位置坐标都是相对于原点（0,0）而言的**，因此坐标中可能会出现负数。
 
+需要注意，libgdx中，旋转用角度表示；box2d用弧度表示。
+
 ### 2.4 坐标缩放
 
 通过`stage`的`viewpoint`来进行屏幕适配，在绘图时，指定的坐标都是图像原点在`viewpoint`中的坐标，`stage`会将该坐标缩放，然后绘制在屏幕上。而box2d的坐标又是由`viewpoint`中的坐标缩小一定比例而来（因为box2d中的坐标以“米”为单位，物体下落速度有限制，不能直接用像素坐标代替之，会导致下落时变成匀速运动，因而要将像素坐标进行缩放）。因此要将三者结合起来。
