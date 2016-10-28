@@ -78,3 +78,6 @@ box2d中的坐标系与libgdx中的不同，在box2d中，**坐标系原点在�
 
 同时还需注意，小鸟落地或者碰到水管时，box2d中模拟的body回对碰撞进行一些物理反应，改变位置或者角度什么的。因此，需要将小鸟当成传感器（[isSensor](https://libgdx.badlogicgames.com/nightlies/docs/api/com/badlogic/gdx/physics/box2d/FixtureDef.html#isSensor)），不需要其对碰撞做出反应。
 
+## 4. 资源文件
+
+资源文件可以从原版APK中提取，只不过该文件是已将所有图片合成为一张的atlas版本，由于原作是用AndEngine开发的，libgdx无法直接解析。参考[这篇文章](http://blog.csdn.net/u011882512/article/details/38962101)可以将其分割，然后利用libgdx的合成工具[Texture-packer](https://github.com/libgdx/libgdx/wiki/Texture-packer)再次合成并在项目中解析。
